@@ -22,8 +22,6 @@ interface StackItem {
 interface ContactCardItem {
   label: string
   value: string
-  href: string
-  external?: boolean
   icon: ReactNode
 }
 
@@ -207,8 +205,7 @@ const EXPERIENCES: readonly TimelineEntry[] = [
 const CONTACT_ITEMS: readonly ContactCardItem[] = [
   {
     label: 'Contact No',
-    value: '+1 (310) 555-0142',
-    href: 'tel:+13105550142',
+    value: '+62 853 4399 2780',
     icon: (
       <svg
         width="24"
@@ -227,8 +224,7 @@ const CONTACT_ITEMS: readonly ContactCardItem[] = [
   },
   {
     label: 'Email',
-    value: 'JOHN@WEBSITE.COM',
-    href: 'mailto:john@website.com',
+    value: 'alfadindrawan009@gmail.com',
     icon: (
       <svg
         width="24"
@@ -248,9 +244,7 @@ const CONTACT_ITEMS: readonly ContactCardItem[] = [
   },
   {
     label: 'Address',
-    value: 'Beverly Hills, Los Angeles, CA, USA',
-    href: 'https://maps.google.com/?q=Beverly+Hills,+Los+Angeles,+CA,+USA',
-    external: true,
+    value: 'Jl. Dg. Tata I, BTN Tabariah G 10 No. 20, Makassar, Sul-Sel',
     icon: (
       <svg
         width="24"
@@ -651,21 +645,19 @@ function ContactSection() {
           }
         />
 
+{/* 
         <RevealBlock>
           <h3 className="text-[28px] font-medium leading-[1.4] text-[#F0EFE0]">
             Let’s Get in Touch!
           </h3>
         </RevealBlock>
 
+*/}
+
         <div className="w-full grid grid-cols-1 md:grid-cols-3 gap-[16px]">
           {CONTACT_ITEMS.map((item, idx) => (
             <RevealBlock key={item.label} delayMs={idx * 70}>
-              <a
-                href={item.href}
-                target={item.external ? '_blank' : undefined}
-                rel={item.external ? 'noopener noreferrer' : undefined}
-                className="h-full bg-[#4688BD]/35 border border-[#83D7EA]/35 rounded-[12px] px-[20px] py-[16px] flex items-center gap-[14px] transition-colors hover:border-[#83D7EA]"
-              >
+              <div className="h-full bg-[#4688BD]/35 border border-[#83D7EA]/35 rounded-[12px] px-[20px] py-[16px] flex items-center gap-[14px]">
                 <span className="text-[#83D7EA] shrink-0">{item.icon}</span>
                 <div className="min-w-0">
                   <p className="text-[14px] font-medium leading-[1.6] text-[#83D7EA]">
@@ -675,7 +667,7 @@ function ContactSection() {
                     {item.value}
                   </p>
                 </div>
-              </a>
+              </div>
             </RevealBlock>
           ))}
         </div>
