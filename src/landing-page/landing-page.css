@@ -1,0 +1,61 @@
+@import "tailwindcss";
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    background-color: #000000;
+    color: #ffffff;
+    font-family: "Space Grotesk", -apple-system, BlinkMacSystemFont, "Segoe UI",
+      sans-serif;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  body {
+    margin: 0;
+    background-color: #000000;
+    color: #ffffff;
+  }
+}
+
+@keyframes heroFadeUp {
+  from {
+    opacity: 0;
+    transform: translateY(16px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes heroStarFloat {
+  0% {
+    transform: rotate(0deg) scale(1);
+  }
+  50% {
+    transform: rotate(180deg) scale(1.06);
+  }
+  100% {
+    transform: rotate(360deg) scale(1);
+  }
+}
+
+.hero-stagger-1 {
+  animation: heroFadeUp 0.7s ease-out 0.05s both;
+}
+
+.hero-stagger-2 {
+  animation: heroFadeUp 0.7s ease-out 0.15s both;
+}
+
+.hero-stagger-3 {
+  animation: heroFadeUp 0.7s ease-out 0.25s both;
+}
+
+.hero-stagger-4 {
+  animation: heroFadeUp 0.7s ease-out 0.35s both;
+}
+
+.hero-star-loop {
+  animation: heroStarFloat 14s linear infinite;
+}
