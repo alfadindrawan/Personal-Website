@@ -28,18 +28,6 @@
   }
 }
 
-@keyframes heroStarFloat {
-  0% {
-    transform: rotate(0deg) scale(1);
-  }
-  50% {
-    transform: rotate(180deg) scale(1.06);
-  }
-  100% {
-    transform: rotate(360deg) scale(1);
-  }
-}
-
 .hero-stagger-1 {
   animation: heroFadeUp 0.7s ease-out 0.05s both;
 }
@@ -54,8 +42,4 @@
 
 .hero-stagger-4 {
   animation: heroFadeUp 0.7s ease-out 0.35s both;
-}
-
-.hero-star-loop {
-  animation: heroStarFloat 14s linear infinite;
 }

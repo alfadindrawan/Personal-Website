@@ -1,28 +1,9 @@
 import { useEffect, useRef, useState } from 'react'
-import type { ChangeEvent, FormEvent, ReactNode } from 'react'
-import defaultProjectAsset from '../assets/hero.png'
+import type { ReactNode } from 'react'
 import './landing-page.css'
-
-// Auto-import any image placed inside src/assets (including subfolders like src/assets/projects/)
-const LOCAL_ASSET_IMAGES = import.meta.glob<string>(
-  '../assets/**/*.{png,jpg,jpeg,webp,avif,svg}',
-  { eager: true, import: 'default' }
-)
-
-function resolveAssetImage(fileName: string): string {
-  const normalizedTarget = fileName.toLowerCase()
-  const matchedEntry = Object.entries(LOCAL_ASSET_IMAGES).find(([path]) =>
-    path.toLowerCase().endsWith(`/${normalizedTarget}`)
-  )
-  return matchedEntry ? matchedEntry[1] : defaultProjectAsset
-}
 
 // Default local portrait from public/picture/PasFoto.jpg (easy to swap here or via portraitSrc prop)
 const DEFAULT_PORTRAIT_SRC = '/picture/PasFoto.jpg'
-const SIGNATURE_URL =
-  'https://framerusercontent.com/images/rfmXFPpL7IosW3LHQXStpXjt2kg.png?width=444&height=122'
-
-const MAX_BRIEF_BYTES = 25 * 1024 * 1024
 
 interface TimelineEntry {
   title: string
@@ -30,14 +11,6 @@ interface TimelineEntry {
   period: string
   description: string
   icon?: ReactNode
-}
-
-export interface ProjectItem {
-  title: string
-  category: string
-  pages: string
-  href?: string
-  image: string
 }
 
 interface StackItem {
@@ -53,51 +26,6 @@ interface ContactCardItem {
   external?: boolean
   icon: ReactNode
 }
-
-const PROJECTS: readonly ProjectItem[] = [
-  {
-    title: 'HelloBot',
-    category: 'SaaS & Startup',
-    pages: '8 Pages',
-    href: 'https://hellobot.framer.website/',
-    image: resolveAssetImage('hellobot.png'),
-  },
-  {
-    title: 'Flexisoft',
-    category: 'SaaS & Startup',
-    pages: '6 Pages',
-    href: 'https://flexisoft.framer.website/',
-    image: resolveAssetImage('flexisoft.png'),
-  },
-  {
-    title: 'Excludia',
-    category: 'Digital Agency',
-    pages: '8 Pages',
-    href: 'https://excludia.framer.website/',
-    image: resolveAssetImage('excludia.png'),
-  },
-  {
-    title: 'CryptoraHub',
-    category: 'Crypto & Web3',
-    pages: '7 Pages',
-    href: 'https://cryptorahub.framer.website/',
-    image: resolveAssetImage('cryptorahub.png'),
-  },
-  {
-    title: 'ResuMate',
-    category: 'Resume',
-    pages: '3 Pages',
-    href: 'https://resume-cv.framer.website/',
-    image: resolveAssetImage('resumate.png'),
-  },
-  {
-    title: 'Veloria',
-    category: 'Restaurant',
-    pages: '7 Pages',
-    href: 'https://veloriarestaurant.framer.website/',
-    image: resolveAssetImage('veloria.png'),
-  },
-]
 
 const EDUCATIONS: readonly TimelineEntry[] = [
   {
@@ -442,79 +370,6 @@ function TimelineCard({
   )
 }
 
-function ProjectCard({
-  project,
-  delayMs = 0,
-}: {
-  project: ProjectItem
-  delayMs?: number
-}) {
-  const cardContent = (
-    <>
-      <div className="overflow-hidden rounded-[8px] aspect-[4/3] bg-[#161616]">
-        <img
-          src={project.image}
-          alt={project.title}
-          loading="lazy"
-          className="w-full h-full object-cover"
-        />
-      </div>
-      <div className="mt-[16px] flex items-center justify-between gap-[12px]">
-        <div className="min-w-0">
-          <h3 className="text-[24px] font-medium leading-[1.4] text-white truncate">
-            {project.title}
-          </h3>
-          <p className="text-[14px] font-medium leading-[1.6] text-[#C2C2C2] flex items-center gap-[8px]">
-            <span>{project.category}</span>
-            <span className="text-[#666666]" aria-hidden="true">
-              •
-            </span>
-            <span>{project.pages}</span>
-          </p>
-        </div>
-        <span
-          aria-hidden="true"
-          className="w-[40px] h-[40px] rounded-full border border-[#282828] bg-[#161616] flex items-center justify-center shrink-0 text-white transition-transform duration-200 group-hover:translate-x-0.5 group-hover:-translate-y-0.5"
-        >
-          <svg
-            width="16"
-            height="16"
-            viewBox="0 0 24 24"
-            fill="none"
-            stroke="currentColor"
-            strokeWidth="2"
-            strokeLinecap="round"
-            strokeLinejoin="round"
-          >
-            <path d="M7 17 17 7" />
-            <path d="M7 7h10v10" />
-          </svg>
-        </span>
-      </div>
-    </>
-  )
-
-  const cardClasses =
-    'group block bg-[#101010] border border-white/10 rounded-[12px] p-[20px] transition-colors hover:border-white/25'
-
-  return (
-    <RevealBlock delayMs={delayMs}>
-      {project.href ? (
-        <a
-          href={project.href}
-          target="_blank"
-          rel="noopener noreferrer"
-          className={cardClasses}
-        >
-          {cardContent}
-        </a>
-      ) : (
-        <div className={cardClasses}>{cardContent}</div>
-      )}
-    </RevealBlock>
-  )
-}
-
 function StackCard({
   item,
   delayMs = 0,
@@ -544,55 +399,7 @@ function StackCard({
   )
 }
 
-function handleDownloadCv() {
-  const resumeText = [
-    'JOHN ANDERSON',
-    'Framer Designer | UI/UX Designer | Graphic Designer',
-    'Los Angeles, CA, USA | john@website.com | +1 (310) 555-0142',
-    '',
-    'ABOUT',
-    'I specialize in creating clean, user-friendly digital experiences by blending creativity with functionality.',
-    '',
-    'EXPERIENCE',
-    '- Framer & UI/UX Designer at Circlum Tech (2023 to Present)',
-    '- UI/UX Designer at CoreOS (2021 to 2023)',
-    '- Graphic Designer at Pixel Square (2020 to 2021)',
-    '',
-    'EDUCATION',
-    '- UI/UX Certification, Interaction Design Foundation (2018 to 2019)',
-    '- Bachelor of Design in Interaction Design, National University of Singapore (NUS) (2015 to 2017)',
-    '',
-    'CERTIFICATIONS',
-    '- Introduction to Web Accessibility, W3Cx on edX (2023)',
-    '- Google UX Design Professional Certificate, Google on Coursera (2022)',
-    '- Adobe Certified Professional, Graphic Design & Illustration Using Adobe Illustrator (2021)',
-  ].join('\n')
-
-  const blob = new Blob([resumeText], { type: 'text/plain;charset=utf-8' })
-  const url = URL.createObjectURL(blob)
-  const link = document.createElement('a')
-  link.href = url
-  link.download = 'John-Anderson-CV.txt'
-  document.body.appendChild(link)
-  link.click()
-  link.remove()
-  URL.revokeObjectURL(url)
-}
-
 function HeroSection({ portraitSrc }: { portraitSrc: string }) {
-  const [videoOpen, setVideoOpen] = useState(false)
-
-  useEffect(() => {
-    if (!videoOpen) return
-    const handleKeyDown = (event: KeyboardEvent) => {
-      if (event.key === 'Escape') {
-        setVideoOpen(false)
-      }
-    }
-    window.addEventListener('keydown', handleKeyDown)
-    return () => window.removeEventListener('keydown', handleKeyDown)
-  }, [videoOpen])
-
   return (
     <section
       id="about"
@@ -614,23 +421,6 @@ function HeroSection({ portraitSrc }: { portraitSrc: string }) {
         <div className="relative w-full flex flex-col lg:flex-row items-center justify-between gap-[48px] lg:gap-0">
           {/* Left Column: Hero Description Block */}
           <div className="relative w-full lg:flex-1 max-w-[520px] flex flex-col justify-center items-start gap-[36px] lg:gap-[40px]">
-            {/* Decorative 6-pointed hollow asterisk */}
-            <svg
-              width="48"
-              height="48"
-              viewBox="0 0 68 68"
-              fill="none"
-              aria-hidden="true"
-              className="hero-star-loop pointer-events-none absolute -top-[22px] right-[8px] sm:right-[42px] w-[42px] h-[42px] sm:w-[50px] sm:h-[50px] text-[#28E98C] z-[1]"
-            >
-              <path
-                d="M34 6L39.5 24.5L58.2 20L45 34L58.2 48L39.5 43.5L34 62L28.5 43.5L9.8 48L23 34L9.8 20L28.5 24.5L34 6Z"
-                stroke="currentColor"
-                strokeWidth="2.5"
-                strokeLinejoin="round"
-              />
-            </svg>
-
             {/* Title Block */}
             <div className="hero-stagger-1 flex flex-col gap-[9px]">
               <h2 className="text-[24px] sm:text-[32px] font-medium leading-[1.3] text-white">
@@ -647,39 +437,6 @@ function HeroSection({ portraitSrc }: { portraitSrc: string }) {
               by blending creativity with functionality. Focusing on interactive
               design, I craft interfaces that look great and feel effortless.
             </p>
-
-            {/* Button Group */}
-            <div className="hero-stagger-3 flex flex-wrap items-center gap-[24px] sm:gap-[40px]">
-              <button
-                type="button"
-                onClick={handleDownloadCv}
-                className="h-[56px] px-[32px] rounded-full bg-[#28E98C] hover:bg-[#42FFA4] text-black text-[15px] font-medium inline-flex items-center justify-center transition-colors cursor-pointer"
-              >
-                Download CV
-              </button>
-
-              <button
-                type="button"
-                onClick={() => setVideoOpen(true)}
-                className="group inline-flex items-center gap-[14px] text-white text-[16px] font-medium cursor-pointer"
-              >
-                <span className="w-[56px] h-[56px] rounded-full border border-[#28E98C]/45 bg-[#28E98C]/15 group-hover:bg-[#28E98C] flex items-center justify-center text-[#28E98C] group-hover:text-black transition-colors">
-                  <svg
-                    width="18"
-                    height="18"
-                    viewBox="0 0 24 24"
-                    fill="currentColor"
-                    aria-hidden="true"
-                    className="translate-x-[1px]"
-                  >
-                    <polygon points="6 4 20 12 6 20 6 4" />
-                  </svg>
-                </span>
-                <span className="group-hover:text-[#28E98C] transition-colors">
-                  Watch Video
-                </span>
-              </button>
-            </div>
           </div>
 
           {/* Right Column: Image Group */}
@@ -720,111 +477,11 @@ function HeroSection({ portraitSrc }: { portraitSrc: string }) {
           </div>
         </div>
       </div>
-
-      {/* Video Intro Modal */}
-      {videoOpen && (
-        <div
-          role="dialog"
-          aria-modal="true"
-          aria-label="Introduction Video"
-          onClick={() => setVideoOpen(false)}
-          className="fixed inset-0 z-50 bg-black/80 backdrop-blur-sm flex items-center justify-center p-6"
-        >
-          <div
-            onClick={(e) => e.stopPropagation()}
-            className="w-full max-w-[680px] bg-[#101010] border border-[#303030] rounded-[16px] p-[24px] flex flex-col gap-[16px]"
-          >
-            <div className="flex items-center justify-between">
-              <h3 className="text-[20px] font-medium text-white">
-                John Anderson — Intro Reel
-              </h3>
-              <button
-                type="button"
-                onClick={() => setVideoOpen(false)}
-                aria-label="Close video modal"
-                className="w-[36px] h-[36px] rounded-[8px] bg-[#1F1F1F] hover:bg-[#2A2A2A] border border-[#303030] text-white flex items-center justify-center cursor-pointer"
-              >
-                ✕
-              </button>
-            </div>
-            <div className="aspect-video w-full rounded-[12px] bg-[#080808] border border-[#303030] flex flex-col items-center justify-center text-center p-6 gap-3">
-              <span className="w-[56px] h-[56px] rounded-full bg-[#28E98C]/15 border border-[#28E98C]/40 flex items-center justify-center text-[#28E98C]">
-                <svg
-                  width="22"
-                  height="22"
-                  viewBox="0 0 24 24"
-                  fill="currentColor"
-                  aria-hidden="true"
-                >
-                  <polygon points="6 4 20 12 6 20 6 4" />
-                </svg>
-              </span>
-              <p className="text-[16px] font-medium text-white">
-                Showreel &amp; Interactive Design Walkthrough
-              </p>
-              <p className="text-[14px] text-[#C2C2C2] max-w-[420px]">
-                Add your YouTube, Vimeo, or MP4 embed URL here to showcase your
-                personal introduction video.
-              </p>
-            </div>
-          </div>
-        </div>
-      )}
     </section>
   )
 }
 
 function ContactSection() {
-  const [fullName, setFullName] = useState('')
-  const [email, setEmail] = useState('')
-  const [phone, setPhone] = useState('')
-  const [message, setMessage] = useState('')
-  const [briefFileName, setBriefFileName] = useState<string | null>(null)
-  const [fileError, setFileError] = useState<string | null>(null)
-  const [formError, setFormError] = useState<string | null>(null)
-  const [submitState, setSubmitState] = useState<'idle' | 'submitting' | 'sent'>(
-    'idle'
-  )
-
-  const handleFileChange = (event: ChangeEvent<HTMLInputElement>) => {
-    const file = event.target.files?.[0]
-    if (!file) {
-      setBriefFileName(null)
-      setFileError(null)
-      return
-    }
-    if (file.size > MAX_BRIEF_BYTES) {
-      setBriefFileName(null)
-      setFileError('File exceeds 25 MB limit.')
-      event.target.value = ''
-      return
-    }
-    setFileError(null)
-    setBriefFileName(file.name)
-  }
-
-  const handleSubmit = (event: FormEvent<HTMLFormElement>) => {
-    event.preventDefault()
-    if (!fullName.trim() || !email.trim() || !message.trim()) {
-      setFormError('Please fill in your name, email, and message.')
-      return
-    }
-    setFormError(null)
-    setSubmitState('submitting')
-
-    window.setTimeout(() => {
-      setSubmitState('sent')
-      setFullName('')
-      setEmail('')
-      setPhone('')
-      setMessage('')
-      setBriefFileName(null)
-    }, 600)
-  }
-
-  const inputClasses =
-    'w-full bg-[#101010] border border-[#303030] rounded-[8px] py-[14px] pl-[44px] pr-[16px] text-[15px] font-medium text-white placeholder:text-[#666666] focus:outline-none focus:border-[#28E98C] transition-colors'
-
   return (
     <section id="contact" className="w-full flex flex-col gap-[20px]">
       <SectionHeader
@@ -853,279 +510,37 @@ function ContactSection() {
         </h3>
       </RevealBlock>
 
-      <div className="w-full grid grid-cols-1 lg:grid-cols-2 gap-[30px] items-start">
-        <div className="flex flex-col gap-[12px]">
-          {CONTACT_ITEMS.map((item, idx) => (
-            <RevealBlock key={item.label} delayMs={idx * 70}>
-              <a
-                href={item.href}
-                target={item.external ? '_blank' : undefined}
-                rel={item.external ? 'noopener noreferrer' : undefined}
-                className="bg-[#101010] border border-[#303030] rounded-[12px] px-[20px] py-[16px] flex items-center gap-[14px] transition-colors hover:border-white/25"
-              >
-                <span className="text-[#28E98C] shrink-0">{item.icon}</span>
-                <div className="min-w-0">
-                  <p className="text-[14px] font-medium leading-[1.6] text-[#C2C2C2]">
-                    {item.label}
-                  </p>
-                  <p className="text-[16px] font-medium leading-[1.6] text-white break-words">
-                    {item.value}
-                  </p>
-                </div>
-              </a>
-            </RevealBlock>
-          ))}
-        </div>
-
-        <RevealBlock delayMs={100}>
-          <form onSubmit={handleSubmit} noValidate className="flex flex-col gap-[12px]">
-            <div className="relative">
-              <span
-                className="pointer-events-none absolute left-[16px] top-1/2 -translate-y-1/2 text-[#999999]"
-                aria-hidden="true"
-              >
-                <svg
-                  width="18"
-                  height="18"
-                  viewBox="0 0 24 24"
-                  fill="none"
-                  stroke="currentColor"
-                  strokeWidth="1.75"
-                  strokeLinecap="round"
-                  strokeLinejoin="round"
-                >
-                  <circle cx="12" cy="8" r="4" />
-                  <path d="M20 21a8 8 0 0 0-16 0" />
-                </svg>
-              </span>
-              <input
-                type="text"
-                name="fullName"
-                value={fullName}
-                onChange={(e) => setFullName(e.target.value)}
-                placeholder="Full Name"
-                aria-label="Full Name"
-                className={inputClasses}
-              />
-            </div>
-
-            <div className="relative">
-              <span
-                className="pointer-events-none absolute left-[16px] top-1/2 -translate-y-1/2 text-[#999999]"
-                aria-hidden="true"
-              >
-                <svg
-                  width="18"
-                  height="18"
-                  viewBox="0 0 24 24"
-                  fill="none"
-                  stroke="currentColor"
-                  strokeWidth="1.75"
-                  strokeLinecap="round"
-                  strokeLinejoin="round"
-                >
-                  <rect x="2" y="4" width="20" height="16" rx="2" />
-                  <path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7" />
-                </svg>
-              </span>
-              <input
-                type="email"
-                name="email"
-                value={email}
-                onChange={(e) => setEmail(e.target.value)}
-                placeholder="Email"
-                aria-label="Email"
-                className={inputClasses}
-              />
-            </div>
-
-            <div className="relative">
-              <span
-                className="pointer-events-none absolute left-[16px] top-1/2 -translate-y-1/2 text-[#999999]"
-                aria-hidden="true"
-              >
-                <svg
-                  width="18"
-                  height="18"
-                  viewBox="0 0 24 24"
-                  fill="none"
-                  stroke="currentColor"
-                  strokeWidth="1.75"
-                  strokeLinecap="round"
-                  strokeLinejoin="round"
-                >
-                  <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.127.96.361 1.903.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0 1 22 16.92z" />
-                </svg>
-              </span>
-              <input
-                type="tel"
-                name="phone"
-                value={phone}
-                onChange={(e) => setPhone(e.target.value)}
-                placeholder="Phone Number"
-                aria-label="Phone Number"
-                className={inputClasses}
-              />
-            </div>
-
-            <label
-              className={`bg-[#101010] border rounded-[8px] p-[16px] flex items-center gap-[14px] cursor-pointer transition-colors hover:border-white/25 ${
-                fileError ? 'border-[#FF2244]' : 'border-[#303030]'
-              }`}
+      <div className="w-full grid grid-cols-1 md:grid-cols-3 gap-[16px]">
+        {CONTACT_ITEMS.map((item, idx) => (
+          <RevealBlock key={item.label} delayMs={idx * 70}>
+            <a
+              href={item.href}
+              target={item.external ? '_blank' : undefined}
+              rel={item.external ? 'noopener noreferrer' : undefined}
+              className="h-full bg-[#101010] border border-[#303030] rounded-[12px] px-[20px] py-[16px] flex items-center gap-[14px] transition-colors hover:border-white/25"
             >
-              <input
-                type="file"
-                className="sr-only"
-                onChange={handleFileChange}
-              />
-              <span className="w-[40px] h-[40px] rounded-full bg-[#1F1F1F] border border-[#303030] flex items-center justify-center shrink-0 text-[#28E98C]">
-                <svg
-                  width="18"
-                  height="18"
-                  viewBox="0 0 24 24"
-                  fill="none"
-                  stroke="currentColor"
-                  strokeWidth="1.75"
-                  strokeLinecap="round"
-                  strokeLinejoin="round"
-                  aria-hidden="true"
-                >
-                  <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z" />
-                  <polyline points="14 2 14 8 20 8" />
-                  <path d="M12 18v-6" />
-                  <path d="m9 15 3-3 3 3" />
-                </svg>
-              </span>
+              <span className="text-[#28E98C] shrink-0">{item.icon}</span>
               <div className="min-w-0">
-                <p className="text-[14px] font-medium leading-[1.5] text-[#C2C2C2] truncate">
-                  {briefFileName ?? 'Upload your brief'}
+                <p className="text-[14px] font-medium leading-[1.6] text-[#C2C2C2]">
+                  {item.label}
                 </p>
-                <p
-                  className={`text-[13px] font-medium leading-[1.5] ${
-                    fileError ? 'text-[#FF2244]' : 'text-[#666666]'
-                  }`}
-                >
-                  {fileError ?? 'Max 25 MB'}
+                <p className="text-[16px] font-medium leading-[1.6] text-white break-words">
+                  {item.value}
                 </p>
               </div>
-            </label>
-
-            <textarea
-              name="message"
-              value={message}
-              onChange={(e) => setMessage(e.target.value)}
-              placeholder="Message"
-              aria-label="Message"
-              rows={4}
-              className="w-full min-h-[120px] bg-[#101010] border border-[#303030] rounded-[8px] px-[16px] py-[14px] text-[15px] font-medium text-white placeholder:text-[#666666] focus:outline-none focus:border-[#28E98C] transition-colors resize-y"
-            />
-
-            {formError && (
-              <p
-                role="alert"
-                className="rounded-[8px] bg-[#FF2244]/15 border border-[#FF2244] px-[14px] py-[10px] text-[14px] font-medium text-[#FF2244]"
-              >
-                {formError}
-              </p>
-            )}
-
-            {submitState === 'sent' && !formError && (
-              <p
-                role="status"
-                className="rounded-[8px] bg-[#28E98C]/15 border border-[#28E98C] px-[14px] py-[10px] text-[14px] font-medium text-[#28E98C]"
-              >
-                Message sent! Thank you for reaching out.
-              </p>
-            )}
-
-            <button
-              type="submit"
-              disabled={submitState === 'submitting'}
-              className="w-full h-[46px] rounded-[8px] bg-[#28E98C] hover:bg-[#42FFA4] disabled:opacity-75 text-black text-[15px] font-medium inline-flex items-center justify-center gap-[8px] transition-colors cursor-pointer"
-            >
-              {submitState === 'submitting' ? (
-                <>
-                  <span
-                    className="w-[16px] h-[16px] rounded-full border-2 border-[#44CCFF] border-t-transparent animate-spin"
-                    aria-hidden="true"
-                  />
-                  <span>Sending...</span>
-                </>
-              ) : (
-                'Send Message'
-              )}
-            </button>
-          </form>
-        </RevealBlock>
+            </a>
+          </RevealBlock>
+        ))}
       </div>
     </section>
   )
 }
 
-function Footer({ portraitSrc }: { portraitSrc: string }) {
-  return (
-    <footer className="w-full bg-[#101010] border-t border-[#272727]">
-      <div className="w-full max-w-[1330px] mx-auto px-6 md:px-[40px] py-[20px] min-h-[80.5px] flex flex-col sm:flex-row items-center justify-between gap-[16px]">
-        <div className="flex items-center gap-[8px] text-[14px] font-medium leading-[1.6]">
-          <span className="text-[#C2C2C2]">Built in</span>
-          <a
-            href="https://framer.com/"
-            target="_blank"
-            rel="noopener noreferrer"
-            className="inline-flex items-center gap-[6px] text-white hover:text-[#28E98C] transition-colors"
-          >
-            <svg
-              width="14"
-              height="14"
-              viewBox="0 0 14 21"
-              fill="currentColor"
-              aria-hidden="true"
-            >
-              <path d="M0 0h14v7H7L0 0Zm0 7h7l7 7H0V7Zm0 7h7v7l-7-7Z" />
-            </svg>
-            <span>Framer</span>
-          </a>
-        </div>
-
-        <div className="flex items-center gap-[12px]">
-          <img
-            src={portraitSrc}
-            alt="John Anderson"
-            className="w-[36px] h-[36px] rounded-full object-cover border border-white/10"
-          />
-          <img
-            src={SIGNATURE_URL}
-            alt="John Anderson signature"
-            className="h-[32px] w-auto object-contain"
-          />
-        </div>
-
-        <div className="flex items-center gap-[6px] text-[14px] font-medium leading-[1.6]">
-          <span className="text-[#C2C2C2]">Created by</span>
-          <a
-            href="https://www.framergeeks.com/"
-            target="_blank"
-            rel="noopener noreferrer"
-            className="text-white hover:text-[#28E98C] transition-colors"
-          >
-            FramerGeeks
-          </a>
-        </div>
-      </div>
-    </footer>
-  )
-}
-
-export function LandingPage({
+export default function LandingPage({
   portraitSrc = DEFAULT_PORTRAIT_SRC,
-  projects = PROJECTS,
 }: {
   portraitSrc?: string
-  projects?: readonly ProjectItem[]
 }) {
-  const [showAllProjects, setShowAllProjects] = useState(false)
-  const visibleProjects = showAllProjects ? projects : projects.slice(0, 4)
-
   return (
     <div className="min-h-screen bg-[#000000] text-white flex flex-col font-['Space_Grotesk',sans-serif]">
       <HeroSection portraitSrc={portraitSrc} />
@@ -1163,52 +578,7 @@ export function LandingPage({
             </div>
           </section>
 
-          {/* Section 3: Projects */}
-          <section className="w-full flex flex-col gap-[20px]">
-            <SectionHeader
-              title="Projects"
-              icon={
-                <svg
-                  width="24"
-                  height="24"
-                  viewBox="0 0 24 24"
-                  fill="none"
-                  stroke="currentColor"
-                  strokeWidth="1.75"
-                  strokeLinecap="round"
-                  strokeLinejoin="round"
-                  aria-hidden="true"
-                >
-                  <path d="M4.5 16.5c-1.5 1.26-2 5-2 5s3.74-.5 5-2c.71-.84.7-2.13-.09-2.91a2.18 2.18 0 0 0-2.91-.09z" />
-                  <path d="m12 15-3-3a22 22 0 0 1 2-3.95A12.88 12.88 0 0 1 22 2c0 2.72-.78 7.5-6 11a22.35 22.35 0 0 1-4 2z" />
-                  <path d="M9 12H4s.55-3.03 2-4c1.62-1.08 5 0 5 0" />
-                  <path d="M12 15v5s3.03-.55 4-2c1.08-1.62 0-5 0-5" />
-                </svg>
-              }
-            />
-            <div className="w-full grid grid-cols-1 md:grid-cols-2 gap-[16px]">
-              {visibleProjects.map((project, idx) => (
-                <ProjectCard
-                  key={project.title}
-                  project={project}
-                  delayMs={(idx % 2) * 80}
-                />
-              ))}
-            </div>
-            {!showAllProjects && projects.length > 4 && (
-              <div className="mt-[4px] flex justify-center">
-                <button
-                  type="button"
-                  onClick={() => setShowAllProjects(true)}
-                  className="bg-[#1F1F1F] hover:bg-[#2A2A2A] border border-[#303030] rounded-[8px] px-[20px] py-[10px] text-[14px] font-medium text-white transition-colors cursor-pointer"
-                >
-                  Load More
-                </button>
-              </div>
-            )}
-          </section>
-
-          {/* Section 4: Education */}
+          {/* Section 3: Education */}
           <section className="w-full flex flex-col gap-[20px]">
             <SectionHeader
               title="Education"
@@ -1308,10 +678,8 @@ export function LandingPage({
           {/* Section 7: Contact */}
           <ContactSection />
       </main>
-
-      <Footer portraitSrc={portraitSrc} />
     </div>
   )
 }
 
-export default LandingPage
+// export default LandingPage
