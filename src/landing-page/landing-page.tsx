@@ -422,12 +422,155 @@ function StackCard({
   )
 }
 
+const NAV_ITEMS = [
+  { id: 'about', label: 'Home' },
+  { id: 'experience', label: 'Experience' },
+  { id: 'education', label: 'Education' },
+  { id: 'stack', label: 'Stack' },
+  { id: 'certifications', label: 'Certifications' },
+  { id: 'contact', label: 'Contact' },
+] as const
+
+function NavbarHeader() {
+  const [activeId, setActiveId] = useState<string>('about')
+  const [mobileMenuOpen, setMobileMenuOpen] = useState(false)
+
+  useEffect(() => {
+    const sectionIds = NAV_ITEMS.map((item) => item.id)
+    const elements = sectionIds
+      .map((id) => document.getElementById(id))
+      .filter((el): el is HTMLElement => el !== null)
+
+    if (elements.length === 0 || typeof IntersectionObserver === 'undefined') {
+      return
+    }
+
+    const observer = new IntersectionObserver(
+      (entries) => {
+        const visibleEntry = entries.find((entry) => entry.isIntersecting)
+        if (visibleEntry) {
+          setActiveId(visibleEntry.target.id)
+        }
+      },
+      { rootMargin: '-35% 0px -55% 0px', threshold: 0 }
+    )
+
+    elements.forEach((el) => observer.observe(el))
+    return () => observer.disconnect()
+  }, [])
+
+  const scrollToSection = (id: string) => {
+    const target = document.getElementById(id)
+    if (target) {
+      target.scrollIntoView({ behavior: 'smooth', block: 'start' })
+      setActiveId(id)
+    }
+    setMobileMenuOpen(false)
+  }
+
+  return (
+    <header className="sticky top-0 z-40 w-full bg-[#304B8E]/92 backdrop-blur-md border-b border-[#83D7EA]/20">
+      <div className="w-full max-w-[1330px] mx-auto px-6 md:px-[40px] h-[72px] flex items-center justify-between gap-[24px]">
+        {/* Brand Logo (Left) */}
+        <button
+          type="button"
+          onClick={() => scrollToSection('about')}
+          className="inline-flex items-center gap-[10px] text-[#F0EFE0] hover:opacity-90 transition-opacity cursor-pointer shrink-0"
+        >
+          <svg
+            width="28"
+            height="28"
+            viewBox="0 0 32 32"
+            fill="none"
+            aria-hidden="true"
+          >
+            <path
+              d="M6 6C11.5 6 15 9.8 15 15.5V26C9.8 25.2 6 20.8 6 15.2V6Z"
+              fill="#F0EFE0"
+            />
+            <path
+              d="M26 8C20.2 8 16.5 11.8 16.5 17.5V26C22 25.2 26 20.6 26 15V8Z"
+              fill="#83D7EA"
+            />
+          </svg>
+          <span className="text-[22px] font-bold tracking-[-0.02em] text-[#F0EFE0]">
+            Alfad
+          </span>
+        </button>
+
+        {/* Desktop Nav Links (Center) */}
+        <nav
+          aria-label="Section navigation"
+          className="hidden md:flex items-center gap-[32px]"
+        >
+          {NAV_ITEMS.map((item) => {
+            const isActive = activeId === item.id
+            return (
+              <button
+                key={item.id}
+                type="button"
+                onClick={() => scrollToSection(item.id)}
+                className={`text-[15px] font-medium transition-colors cursor-pointer ${
+                  isActive
+                    ? 'text-[#83D7EA]'
+                    : 'text-[#F0EFE0] hover:text-[#83D7EA]'
+                }`}
+              >
+                {item.label}
+              </button>
+            )
+          })}
+        </nav>
+
+        {/* Right balance spacer on desktop / menu toggle on mobile */}
+        <div className="hidden md:block w-[88px] shrink-0" aria-hidden="true" />
+
+        <button
+          type="button"
+          onClick={() => setMobileMenuOpen((open) => !open)}
+          aria-label={mobileMenuOpen ? 'Close navigation menu' : 'Open navigation menu'}
+          aria-expanded={mobileMenuOpen}
+          className="md:hidden w-[40px] h-[40px] rounded-[8px] border border-[#83D7EA]/30 bg-[#4688BD]/30 text-[#F0EFE0] flex items-center justify-center cursor-pointer"
+        >
+          {mobileMenuOpen ? '✕' : '☰'}
+        </button>
+      </div>
+
+      {/* Mobile Dropdown Nav */}
+      {mobileMenuOpen && (
+        <nav
+          aria-label="Mobile section navigation"
+          className="md:hidden border-t border-[#83D7EA]/20 bg-[#304B8E] px-6 py-4 flex flex-col gap-[12px]"
+        >
+          {NAV_ITEMS.map((item) => {
+            const isActive = activeId === item.id
+            return (
+              <button
+                key={item.id}
+                type="button"
+                onClick={() => scrollToSection(item.id)}
+                className={`text-left py-1 text-[16px] font-medium transition-colors cursor-pointer ${
+                  isActive
+                    ? 'text-[#83D7EA]'
+                    : 'text-[#F0EFE0] hover:text-[#83D7EA]'
+                }`}
+              >
+                {item.label}
+              </button>
+            )
+          })}
+        </nav>
+      )}
+    </header>
+  )
+}
+
 function HeroSection({ portraitSrc }: { portraitSrc: string }) {
   return (
     <section
       id="about"
       aria-label="Hero"
-      className="relative w-full bg-[#304B8E] pt-[80px] pb-[90px] lg:pt-[110px] lg:pb-[110px] overflow-hidden"
+      className="relative w-full bg-[#304B8E] pt-[56px] pb-[90px] lg:pt-[80px] lg:pb-[110px] overflow-hidden scroll-mt-[72px]"
     >
       {/* Subtle palette-matched radial glow behind hero */}
       <div
@@ -485,7 +628,7 @@ function HeroSection({ portraitSrc }: { portraitSrc: string }) {
 
 function ContactSection() {
   return (
-    <section id="contact" className="w-full bg-[#304B8E] py-[72px]">
+    <section id="contact" className="w-full bg-[#304B8E] py-[72px] scroll-mt-[72px]">
       <div className="w-full max-w-[1330px] mx-auto px-6 md:px-[40px] flex flex-col gap-[20px]">
         <SectionHeader
           title="Contact"
@@ -548,11 +691,12 @@ export default function LandingPage({
 }) {
   return (
     <div className="min-h-screen bg-[#304B8E] text-[#F0EFE0] flex flex-col font-['Space_Grotesk',sans-serif]">
+      <NavbarHeader />
       <HeroSection portraitSrc={portraitSrc} />
 
       <main className="w-full flex flex-col flex-1">
         {/* Experience */}
-        <section className="w-full bg-[#F0EFE0] py-[72px]">
+        <section id="experience" className="w-full bg-[#F0EFE0] py-[72px] scroll-mt-[72px]">
           <div className="w-full max-w-[1330px] mx-auto px-6 md:px-[40px] flex flex-col gap-[20px]">
             <SectionHeader
               title="Experience"
@@ -587,7 +731,7 @@ export default function LandingPage({
         </section>
 
         {/* Education */}
-        <section className="w-full bg-[#83D7EA] py-[72px]">
+        <section id="education" className="w-full bg-[#83D7EA] py-[72px] scroll-mt-[72px]">
           <div className="w-full max-w-[1330px] mx-auto px-6 md:px-[40px] flex flex-col gap-[20px]">
             <SectionHeader
               title="Education"
@@ -622,7 +766,7 @@ export default function LandingPage({
         </section>
 
         {/* Stack */}
-        <section className="w-full bg-[#4688BD] py-[72px]">
+        <section id="stack" className="w-full bg-[#4688BD] py-[72px] scroll-mt-[72px]">
           <div className="w-full max-w-[1330px] mx-auto px-6 md:px-[40px] flex flex-col gap-[20px]">
             <SectionHeader
               title="Stack"
@@ -658,7 +802,7 @@ export default function LandingPage({
         </section>
 
         {/* Certifications */}
-        <section className="w-full bg-[#F0EFE0] py-[72px]">
+        <section id="certifications" className="w-full bg-[#F0EFE0] py-[72px] scroll-mt-[72px]">
           <div className="w-full max-w-[1330px] mx-auto px-6 md:px-[40px] flex flex-col gap-[20px]">
             <SectionHeader
               title="Certifications"
