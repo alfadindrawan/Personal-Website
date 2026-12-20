@@ -2,8 +2,8 @@ import { useEffect, useRef, useState } from 'react'
 import type { ReactNode } from 'react'
 import './landing-page.css'
 
-// Default local portrait from public/picture/PasFoto.jpg (easy to swap here or via portraitSrc prop)
-const DEFAULT_PORTRAIT_SRC = '/picture/PasFoto.jpg'
+// Default local portrait from public/picture/Foto.png (easy to swap here or via portraitSrc prop)
+const DEFAULT_PORTRAIT_SRC = '/picture/Foto.png'
 
 interface TimelineEntry {
   title: string
@@ -440,39 +440,18 @@ function HeroSection({ portraitSrc }: { portraitSrc: string }) {
           </div>
 
           {/* Right Column: Image Group */}
-          <div className="hero-stagger-4 relative w-full max-w-[480px] lg:max-w-none lg:w-[41%] h-[440px] sm:h-[540px] lg:h-[619.5px] overflow-hidden flex items-end justify-center">
-            {/* Arch-shaped green outline frame behind portrait */}
-            <svg
-              viewBox="0 0 420 560"
-              fill="none"
-              aria-hidden="true"
-              className="pointer-events-none absolute inset-x-0 bottom-0 mx-auto w-[92%] h-[94%] text-[#28E98C]"
-            >
-              <path
-                d="M210 18C105.066 18 20 103.066 20 208V542H400V208C400 103.066 314.934 18 210 18Z"
-                stroke="currentColor"
-                strokeWidth="2"
-                strokeOpacity="0.65"
-              />
-              <path
-                d="M210 42C118.321 42 44 116.321 44 208V542H376V208C376 116.321 301.679 42 210 42Z"
-                stroke="currentColor"
-                strokeWidth="1"
-                strokeOpacity="0.25"
-              />
-            </svg>
-
-            {/* Foreground grayscale portrait */}
+          <div className="hero-stagger-4 relative w-full max-w-[540px] lg:max-w-none lg:w-[46%] h-[480px] sm:h-[580px] lg:h-[660px] overflow-hidden flex items-end justify-center">
+            {/* Foreground portrait */}
             <img
               src={portraitSrc}
-              alt="Portrait of John Anderson"
-              className="relative z-[1] w-[84%] h-[90%] object-cover object-top rounded-t-[200px] grayscale contrast-110"
+              alt="Portrait of Alfad Indrawan"
+              className="relative z-[1] w-full h-full object-cover object-top rounded-t-[200px]"
             />
 
             {/* Bottom linear gradient fade into page background */}
             <div
               aria-hidden="true"
-              className="pointer-events-none absolute bottom-0 left-0 z-[2] w-full h-[220px] sm:h-[300px] bg-gradient-to-t from-[#000000] via-[#000000]/75 to-transparent"
+              className="pointer-events-none absolute bottom-0 left-0 z-[2] w-full h-[180px] sm:h-[240px] bg-gradient-to-t from-[#000000] via-[#000000]/70 to-transparent"
             />
           </div>
         </div>
