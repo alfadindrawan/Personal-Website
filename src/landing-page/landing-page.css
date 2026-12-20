@@ -3,8 +3,8 @@
 @layer base {
   html {
     scroll-behavior: smooth;
-    background-color: #000000;
-    color: #ffffff;
+    background-color: #304b8e;
+    color: #f0efe0;
     font-family: "Space Grotesk", -apple-system, BlinkMacSystemFont, "Segoe UI",
       sans-serif;
     -webkit-font-smoothing: antialiased;
@@ -12,8 +12,8 @@
 
   body {
     margin: 0;
-    background-color: #000000;
-    color: #ffffff;
+    background-color: #304b8e;
+    color: #f0efe0;
   }
 }
 

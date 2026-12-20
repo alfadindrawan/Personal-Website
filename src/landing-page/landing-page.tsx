@@ -117,14 +117,14 @@ function CirclumLogo() {
       aria-hidden="true"
       className="shrink-0"
     >
-      <rect width="36" height="36" rx="8" fill="#181818" />
+      <rect width="36" height="36" rx="8" fill="#304B8E" />
       <path
         d="M11 13.5C11 11.567 12.567 10 14.5 10H23.5C24.328 10 25 10.672 25 11.5C25 12.328 24.328 13 23.5 13H15.5C14.672 13 14 13.672 14 14.5V21.5C14 22.328 14.672 23 15.5 23H23.5C24.328 23 25 23.672 25 24.5C25 25.328 24.328 26 23.5 26H14.5C12.567 26 11 24.433 11 22.5V13.5Z"
-        fill="#F59E0B"
+        fill="#83D7EA"
       />
       <path
         d="M18 16.25C18 15.56 18.56 15 19.25 15H24.25C24.94 15 25.5 15.56 25.5 16.25C25.5 16.94 24.94 17.5 24.25 17.5H19.25C18.56 17.5 18 16.94 18 16.25Z"
-        fill="#FBBF24"
+        fill="#F0EFE0"
       />
     </svg>
   )
@@ -140,16 +140,16 @@ function CoreOsLogo() {
       aria-hidden="true"
       className="shrink-0"
     >
-      <rect width="36" height="36" rx="8" fill="#181818" />
+      <rect width="36" height="36" rx="8" fill="#304B8E" />
       <path
         d="M18 7.5L27 12.75V23.25L18 28.5L9 23.25V12.75L18 7.5Z"
-        stroke="#FFFFFF"
+        stroke="#F0EFE0"
         strokeWidth="1.8"
         strokeLinejoin="round"
       />
       <path
         d="M16 13.5L21 18L16 22.5"
-        stroke="#FFFFFF"
+        stroke="#83D7EA"
         strokeWidth="2"
         strokeLinecap="round"
         strokeLinejoin="round"
@@ -168,11 +168,11 @@ function PixelSquareLogo() {
       aria-hidden="true"
       className="shrink-0"
     >
-      <rect width="36" height="36" rx="8" fill="#181818" />
-      <rect x="15" y="9" width="6" height="6" rx="1" fill="#28E98C" />
-      <rect x="9" y="15" width="6" height="6" rx="1" fill="#5EEAD4" />
-      <rect x="21" y="15" width="6" height="6" rx="1" fill="#5EEAD4" />
-      <rect x="15" y="21" width="6" height="6" rx="1" fill="#28E98C" />
+      <rect width="36" height="36" rx="8" fill="#304B8E" />
+      <rect x="15" y="9" width="6" height="6" rx="1" fill="#83D7EA" />
+      <rect x="9" y="15" width="6" height="6" rx="1" fill="#F0EFE0" />
+      <rect x="21" y="15" width="6" height="6" rx="1" fill="#F0EFE0" />
+      <rect x="15" y="21" width="6" height="6" rx="1" fill="#83D7EA" />
     </svg>
   )
 }
@@ -322,12 +322,21 @@ function RevealBlock({
   )
 }
 
-function SectionHeader({ icon, title }: { icon: ReactNode; title: string }) {
+function SectionHeader({
+  icon,
+  title,
+  lightText = false,
+}: {
+  icon: ReactNode
+  title: string
+  lightText?: boolean
+}) {
+  const colorClass = lightText ? 'text-[#F0EFE0]' : 'text-[#304B8E]'
   return (
     <RevealBlock>
       <div className="flex items-center gap-[10px]">
-        <span className="text-white shrink-0">{icon}</span>
-        <h2 className="text-[24px] font-medium leading-[1.4] text-white">
+        <span className={`${colorClass} shrink-0`}>{icon}</span>
+        <h2 className={`text-[24px] font-medium leading-[1.4] ${colorClass}`}>
           {title}
         </h2>
       </div>
@@ -338,31 +347,45 @@ function SectionHeader({ icon, title }: { icon: ReactNode; title: string }) {
 function TimelineCard({
   entry,
   delayMs = 0,
+  variant = 'cream-bg',
 }: {
   entry: TimelineEntry
   delayMs?: number
+  variant?: 'cream-bg' | 'sky-bg'
 }) {
+  const isSkyBg = variant === 'sky-bg'
+
   return (
     <RevealBlock delayMs={delayMs}>
-      <article className="w-full bg-[#101010] border border-[#303030] rounded-[12px] p-[24px]">
+      <article
+        className={`w-full rounded-[12px] p-[24px] border ${
+          isSkyBg
+            ? 'bg-[#F0EFE0] border-[#4688BD]/40'
+            : 'bg-[#83D7EA]/20 border-[#4688BD]/35'
+        }`}
+      >
         <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-[12px]">
           <div className="flex items-center gap-[14px]">
             {entry.icon}
             <div>
-              <h3 className="text-[20px] font-medium leading-[1.4] text-white">
+              <h3 className="text-[20px] font-medium leading-[1.4] text-[#304B8E]">
                 {entry.title}
               </h3>
-              <p className="text-[14px] font-medium leading-[1.6] text-[#C2C2C2]">
+              <p className="text-[14px] font-medium leading-[1.6] text-[#4688BD]">
                 {entry.organization}
               </p>
             </div>
           </div>
-          <span className="self-start sm:self-center shrink-0 bg-[#1F1F1F] border border-[#303030] rounded-[4px] px-[12px] py-[4px] text-[14px] font-medium leading-[1.6] text-[#C2C2C2]">
+          <span
+            className={`self-start sm:self-center shrink-0 rounded-[4px] px-[12px] py-[4px] text-[14px] font-medium leading-[1.6] text-[#F0EFE0] ${
+              isSkyBg ? 'bg-[#4688BD]' : 'bg-[#304B8E]'
+            }`}
+          >
             {entry.period}
           </span>
         </div>
-        <hr className="my-[16px] border-0 border-t border-[#303030]" />
-        <p className="text-[16px] font-medium leading-[1.6] text-[#C2C2C2]">
+        <hr className="my-[16px] border-0 border-t border-[#4688BD]/25" />
+        <p className="text-[16px] font-medium leading-[1.6] text-[#304B8E]/85">
           {entry.description}
         </p>
       </article>
@@ -379,18 +402,18 @@ function StackCard({
 }) {
   return (
     <RevealBlock delayMs={delayMs}>
-      <div className="bg-[#101010] border border-[#272727] rounded-[12px] px-[20px] py-[16px] flex items-center gap-[16px]">
+      <div className="bg-[#304B8E] border border-[#83D7EA]/35 rounded-[12px] px-[20px] py-[16px] flex items-center gap-[16px]">
         <img
           src={item.image}
           alt={item.name}
           loading="lazy"
-          className="w-[48px] h-[48px] rounded-[8px] border border-white/10 object-cover shrink-0"
+          className="w-[48px] h-[48px] rounded-[8px] border border-[#83D7EA]/30 object-cover shrink-0"
         />
         <div className="min-w-0">
-          <h3 className="text-[20px] font-medium leading-[1.4] text-white truncate">
+          <h3 className="text-[20px] font-medium leading-[1.4] text-[#F0EFE0] truncate">
             {item.name}
           </h3>
-          <p className="text-[14px] font-medium leading-[1.6] text-[#C2C2C2] truncate">
+          <p className="text-[14px] font-medium leading-[1.6] text-[#83D7EA] truncate">
             {item.role}
           </p>
         </div>
@@ -404,16 +427,16 @@ function HeroSection({ portraitSrc }: { portraitSrc: string }) {
     <section
       id="about"
       aria-label="Hero"
-      className="relative w-full max-w-[1706px] mx-auto pt-[80px] pb-[90px] lg:pt-[110px] lg:pb-[110px] overflow-hidden"
+      className="relative w-full bg-[#304B8E] pt-[80px] pb-[90px] lg:pt-[110px] lg:pb-[110px] overflow-hidden"
     >
-      {/* Subtle theme-matched green radial blush behind hero */}
+      {/* Subtle palette-matched radial glow behind hero */}
       <div
         aria-hidden="true"
-        className="pointer-events-none absolute -top-[140px] -left-[120px] w-[520px] h-[520px] rounded-full bg-[#28E98C]/12 blur-[140px]"
+        className="pointer-events-none absolute -top-[140px] -left-[120px] w-[520px] h-[520px] rounded-full bg-[#83D7EA]/20 blur-[140px]"
       />
       <div
         aria-hidden="true"
-        className="pointer-events-none absolute top-[100px] left-[220px] w-[360px] h-[360px] rounded-full bg-[#28E98C]/8 blur-[120px]"
+        className="pointer-events-none absolute top-[100px] left-[220px] w-[360px] h-[360px] rounded-full bg-[#4688BD]/30 blur-[120px]"
       />
 
       <div className="relative w-full max-w-[1330px] mx-auto px-6 md:px-[40px]">
@@ -423,16 +446,16 @@ function HeroSection({ portraitSrc }: { portraitSrc: string }) {
           <div className="relative w-full lg:flex-1 max-w-[520px] flex flex-col justify-center items-start gap-[36px] lg:gap-[40px]">
             {/* Title Block */}
             <div className="hero-stagger-1 flex flex-col gap-[9px]">
-              <h2 className="text-[24px] sm:text-[32px] font-medium leading-[1.3] text-white">
-                HI, I AM <span className="text-[#28E98C]">Alfad Indrawan</span>
+              <h2 className="text-[24px] sm:text-[32px] font-medium leading-[1.3] text-[#F0EFE0]">
+                HI, I AM <span className="text-[#83D7EA]">Alfad Indrawan</span>
               </h2>
-              <h1 className="text-[48px] sm:text-[64px] lg:text-[80px] font-medium leading-[0.95] tracking-[-0.02em] text-white">
+              <h1 className="text-[48px] sm:text-[64px] lg:text-[80px] font-medium leading-[0.95] tracking-[-0.02em] text-[#F0EFE0]">
                 A FullStack Developer
               </h1>
             </div>
 
             {/* Paragraph */}
-            <p className="hero-stagger-2 text-[16px] sm:text-[18px] font-normal leading-[30px] text-[#C2C2C2]">
+            <p className="hero-stagger-2 text-[16px] sm:text-[18px] font-normal leading-[30px] text-[#F0EFE0]/85">
               I specialize in creating clean, user-friendly digital experiences
               by blending creativity with functionality. Focusing on interactive
               design, I craft interfaces that look great and feel effortless.
@@ -448,10 +471,10 @@ function HeroSection({ portraitSrc }: { portraitSrc: string }) {
               className="relative z-[1] w-full h-full object-cover object-top rounded-t-[200px]"
             />
 
-            {/* Bottom linear gradient fade into page background */}
+            {/* Bottom linear gradient fade into hero background */}
             <div
               aria-hidden="true"
-              className="pointer-events-none absolute bottom-0 left-0 z-[2] w-full h-[180px] sm:h-[240px] bg-gradient-to-t from-[#000000] via-[#000000]/70 to-transparent"
+              className="pointer-events-none absolute bottom-0 left-0 z-[2] w-full h-[180px] sm:h-[240px] bg-gradient-to-t from-[#304B8E] via-[#304B8E]/70 to-transparent"
             />
           </div>
         </div>
@@ -462,54 +485,57 @@ function HeroSection({ portraitSrc }: { portraitSrc: string }) {
 
 function ContactSection() {
   return (
-    <section id="contact" className="w-full flex flex-col gap-[20px]">
-      <SectionHeader
-        title="Contact"
-        icon={
-          <svg
-            width="24"
-            height="24"
-            viewBox="0 0 24 24"
-            fill="none"
-            stroke="currentColor"
-            strokeWidth="1.75"
-            strokeLinecap="round"
-            strokeLinejoin="round"
-            aria-hidden="true"
-          >
-            <path d="m22 2-7 20-4-9-9-4Z" />
-            <path d="M22 2 11 13" />
-          </svg>
-        }
-      />
-
-      <RevealBlock>
-        <h3 className="text-[28px] font-medium leading-[1.4] text-white">
-          Let’s Get in Touch!
-        </h3>
-      </RevealBlock>
-
-      <div className="w-full grid grid-cols-1 md:grid-cols-3 gap-[16px]">
-        {CONTACT_ITEMS.map((item, idx) => (
-          <RevealBlock key={item.label} delayMs={idx * 70}>
-            <a
-              href={item.href}
-              target={item.external ? '_blank' : undefined}
-              rel={item.external ? 'noopener noreferrer' : undefined}
-              className="h-full bg-[#101010] border border-[#303030] rounded-[12px] px-[20px] py-[16px] flex items-center gap-[14px] transition-colors hover:border-white/25"
+    <section id="contact" className="w-full bg-[#304B8E] py-[72px]">
+      <div className="w-full max-w-[1330px] mx-auto px-6 md:px-[40px] flex flex-col gap-[20px]">
+        <SectionHeader
+          title="Contact"
+          lightText
+          icon={
+            <svg
+              width="24"
+              height="24"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              strokeWidth="1.75"
+              strokeLinecap="round"
+              strokeLinejoin="round"
+              aria-hidden="true"
             >
-              <span className="text-[#28E98C] shrink-0">{item.icon}</span>
-              <div className="min-w-0">
-                <p className="text-[14px] font-medium leading-[1.6] text-[#C2C2C2]">
-                  {item.label}
-                </p>
-                <p className="text-[16px] font-medium leading-[1.6] text-white break-words">
-                  {item.value}
-                </p>
-              </div>
-            </a>
-          </RevealBlock>
-        ))}
+              <path d="m22 2-7 20-4-9-9-4Z" />
+              <path d="M22 2 11 13" />
+            </svg>
+          }
+        />
+
+        <RevealBlock>
+          <h3 className="text-[28px] font-medium leading-[1.4] text-[#F0EFE0]">
+            Let’s Get in Touch!
+          </h3>
+        </RevealBlock>
+
+        <div className="w-full grid grid-cols-1 md:grid-cols-3 gap-[16px]">
+          {CONTACT_ITEMS.map((item, idx) => (
+            <RevealBlock key={item.label} delayMs={idx * 70}>
+              <a
+                href={item.href}
+                target={item.external ? '_blank' : undefined}
+                rel={item.external ? 'noopener noreferrer' : undefined}
+                className="h-full bg-[#4688BD]/35 border border-[#83D7EA]/35 rounded-[12px] px-[20px] py-[16px] flex items-center gap-[14px] transition-colors hover:border-[#83D7EA]"
+              >
+                <span className="text-[#83D7EA] shrink-0">{item.icon}</span>
+                <div className="min-w-0">
+                  <p className="text-[14px] font-medium leading-[1.6] text-[#83D7EA]">
+                    {item.label}
+                  </p>
+                  <p className="text-[16px] font-medium leading-[1.6] text-[#F0EFE0] break-words">
+                    {item.value}
+                  </p>
+                </div>
+              </a>
+            </RevealBlock>
+          ))}
+        </div>
       </div>
     </section>
   )
@@ -521,12 +547,13 @@ export default function LandingPage({
   portraitSrc?: string
 }) {
   return (
-    <div className="min-h-screen bg-[#000000] text-white flex flex-col font-['Space_Grotesk',sans-serif]">
+    <div className="min-h-screen bg-[#304B8E] text-[#F0EFE0] flex flex-col font-['Space_Grotesk',sans-serif]">
       <HeroSection portraitSrc={portraitSrc} />
 
-      <main className="w-full max-w-[1330px] mx-auto px-6 md:px-[40px] pb-[80px] flex flex-col items-start gap-[80px] flex-1">
+      <main className="w-full flex flex-col flex-1">
         {/* Experience */}
-          <section className="w-full flex flex-col gap-[20px]">
+        <section className="w-full bg-[#F0EFE0] py-[72px]">
+          <div className="w-full max-w-[1330px] mx-auto px-6 md:px-[40px] flex flex-col gap-[20px]">
             <SectionHeader
               title="Experience"
               icon={
@@ -552,13 +579,16 @@ export default function LandingPage({
                   key={`${item.organization}-${item.period}`}
                   entry={item}
                   delayMs={idx * 70}
+                  variant="cream-bg"
                 />
               ))}
             </div>
-          </section>
+          </div>
+        </section>
 
-          {/* Section 3: Education */}
-          <section className="w-full flex flex-col gap-[20px]">
+        {/* Education */}
+        <section className="w-full bg-[#83D7EA] py-[72px]">
+          <div className="w-full max-w-[1330px] mx-auto px-6 md:px-[40px] flex flex-col gap-[20px]">
             <SectionHeader
               title="Education"
               icon={
@@ -584,15 +614,19 @@ export default function LandingPage({
                   key={`${item.organization}-${item.period}`}
                   entry={item}
                   delayMs={idx * 70}
+                  variant="sky-bg"
                 />
               ))}
             </div>
-          </section>
+          </div>
+        </section>
 
-          {/* Section 5: Stack */}
-          <section className="w-full flex flex-col gap-[20px]">
+        {/* Stack */}
+        <section className="w-full bg-[#4688BD] py-[72px]">
+          <div className="w-full max-w-[1330px] mx-auto px-6 md:px-[40px] flex flex-col gap-[20px]">
             <SectionHeader
               title="Stack"
+              lightText
               icon={
                 <svg
                   width="24"
@@ -620,10 +654,12 @@ export default function LandingPage({
                 />
               ))}
             </div>
-          </section>
+          </div>
+        </section>
 
-          {/* Section 6: Certifications */}
-          <section className="w-full flex flex-col gap-[20px]">
+        {/* Certifications */}
+        <section className="w-full bg-[#F0EFE0] py-[72px]">
+          <div className="w-full max-w-[1330px] mx-auto px-6 md:px-[40px] flex flex-col gap-[20px]">
             <SectionHeader
               title="Certifications"
               icon={
@@ -649,13 +685,15 @@ export default function LandingPage({
                   key={`${item.title}-${item.period}`}
                   entry={item}
                   delayMs={idx * 70}
+                  variant="cream-bg"
                 />
               ))}
             </div>
-          </section>
+          </div>
+        </section>
 
-          {/* Section 7: Contact */}
-          <ContactSection />
+        {/* Contact */}
+        <ContactSection />
       </main>
     </div>
   )
