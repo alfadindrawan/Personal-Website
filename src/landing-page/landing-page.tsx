@@ -9,7 +9,7 @@ interface TimelineEntry {
   title: string
   organization: string
   period: string
-  description: string
+  description?: string
   icon?: ReactNode
 }
 
@@ -27,19 +27,26 @@ interface ContactCardItem {
 
 const EDUCATIONS: readonly TimelineEntry[] = [
   {
-    title: 'UI/UX Certification',
-    organization: 'Interaction Design Foundation',
-    period: '2018 to 2019',
-    description:
-      'Gained hands-on experience in UX research, prototyping, wireframing, and usability testing, focusing on seamless, user-friendly digital experiences.',
+    title: 'Bachelor of Informatics Engineering',
+    organization: 'Indonesian Muslim University',
+    period: '2018 to 2023',
+    //description:
+      //'Gained hands-on experience in UX research, prototyping, wireframing, and usability testing, focusing on seamless, user-friendly digital experiences.',
   },
   {
-    title: 'Bachelor of Design in Interaction Design',
-    organization: 'National University of Singapore (NUS)',
-    period: '2015 to 2017',
-    description:
-      'Completed a comprehensive program focused on designing user-centered digital products, integrating aesthetics and functionality through practical design principles.',
+    title: 'Student',
+    organization: 'SMAN 3 Makassar',
+    period: '2015 to 2018',
+    //description:
+      //'Completed a comprehensive program focused on designing user-centered digital products, integrating aesthetics and functionality through practical design principles.',
   },
+  {
+    title: 'Student',
+    organization: 'SMPN 18 Makassar',
+    period: '2012 to 2015',
+    // description:
+      //'Completed a comprehensive program focused on designing user-centered digital products, integrating aesthetics and functionality through practical design principles.',
+  }
 ]
 
 const STACK_ITEMS: readonly StackItem[] = [
@@ -177,28 +184,28 @@ function PixelSquareLogo() {
 
 const EXPERIENCES: readonly TimelineEntry[] = [
   {
-    title: 'Framer & UI/UX Designer',
-    organization: 'Circlum Tech',
-    period: '2023 to Present',
+    title: 'Web Fullstack Developer',
+    organization: 'Purwadhika',
+    period: '2026',
     icon: <CirclumLogo />,
     description:
-      'Designing interactive prototypes with Framer, focusing on seamless user experiences and scalable solutions through user feedback and teamwork.',
+      'Full-stack web developer bootcamp at Purwadhika',
   },
   {
-    title: 'UI/UX Designer',
-    organization: 'CoreOS',
-    period: '2021 to 2023',
+    title: 'Graphic Design and Video Editor',
+    organization: 'PIP Makassar',
+    period: '2023 to 2026',
     icon: <CoreOsLogo />,
     description:
-      'Created intuitive web and mobile designs, conducted user research, and collaborated with developers to ensure consistent, functional design delivery.',
+      'As a graphic design content creator and video editor at Politeknik Ilmu Pelayaran Makassar, my role is to design visual assets—such as posters, infographics, banners, and social media content—and edit event documentation videos, institutional profiles, and publication campaign materials to deliver institutional messages informatively, engagingly, and in alignment with the official visual identity.',
   },
   {
-    title: 'Graphic Designer',
-    organization: 'Pixel Square',
-    period: '2020 to 2021',
+    title: 'IT Support',
+    organization: 'PIP Makassar',
+    period: '2023 to 2026',
     icon: <PixelSquareLogo />,
     description:
-      'Designed marketing assets, UI components, and brand visuals, enhancing digital campaigns and visual identity through creative collaboration.',
+      'As an IT Support specialist, my job is to keep devices, networks, accounts, and office applications running smoothly by handling technical troubleshooting, software/hardware installations, and helping employees resolve day-to-day IT issues so their work isnt disrupted.'
   },
 ]
 
@@ -466,7 +473,7 @@ function NavbarHeader() {
     <header className="sticky top-0 z-40 w-full bg-[#304B8E]/92 backdrop-blur-md border-b border-[#83D7EA]/20">
       <div className="w-full max-w-[1330px] mx-auto px-6 md:px-[40px] h-[72px] flex items-center justify-between gap-[24px]">
         {/* Brand Logo (Left) */}
-        <button
+        {/* <button
           type="button"
           onClick={() => scrollToSection('about')}
           className="inline-flex items-center gap-[10px] text-[#F0EFE0] hover:opacity-90 transition-opacity cursor-pointer shrink-0"
@@ -487,10 +494,10 @@ function NavbarHeader() {
               fill="#83D7EA"
             />
           </svg>
+        </button> */}
           <span className="text-[22px] font-bold tracking-[-0.02em] text-[#F0EFE0]">
-            Alfad
+            Alfad Indrawan
           </span>
-        </button>
 
         {/* Desktop Nav Links (Center) */}
         <nav
@@ -593,9 +600,8 @@ function HeroSection({ portraitSrc }: { portraitSrc: string }) {
 
             {/* Paragraph */}
             <p className="hero-stagger-2 text-[16px] sm:text-[18px] font-normal leading-[30px] text-[#F0EFE0]/85">
-              I specialize in creating clean, user-friendly digital experiences
-              by blending creativity with functionality. Focusing on interactive
-              design, I craft interfaces that look great and feel effortless.
+              I specialize in building websites. With several years of experience, 
+              I am able to design, build, and deploy them.
             </p>
           </div>
 
